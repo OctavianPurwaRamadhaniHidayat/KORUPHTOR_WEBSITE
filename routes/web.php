@@ -13,7 +13,7 @@ use App\Http\Controllers\AdminOrderController;
 |--------------------------------------------------------------------------
 */
 Route::get('/', function () {
-    return view('landing.landing');//halaman landing
+    return view('landing.landing');// menampilkan halaman landing
 });
 
 /*
@@ -22,12 +22,12 @@ Route::get('/', function () {
 |--------------------------------------------------------------------------
 */
 Route::get('/login_user', function () {
-    return view('login.login_user');//halaman login user
+    return view('login.login_user');//menampilkan halaman login user
 })->name('login');
 
-Route::post('/login_user', [AuthController::class, 'login']);//untuk login user
+Route::post('/login_user', [AuthController::class, 'login']);//untuk menjalankan login user, lempar ke controller
 
-Route::get('/register', [AuthController::class, 'create'])->name('register');//halaman register user
+Route::get('/register', [AuthController::class, 'create'])->name('register');// menampilkan halaman register user
 Route::post('/register', [AuthController::class, 'store'])->name('register.store');   //register user
 /*
 |--------------------------------------------------------------------------

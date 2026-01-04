@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class ProdukController extends Controller
 {
     // FORM EDIT
-    public function edit($id)
+public function edit($id)
     {
         $produk = Produk::findOrFail($id);
         return view('admin.crud.edit', compact('produk'));
@@ -16,7 +16,7 @@ class ProdukController extends Controller
     
 
     // UPDATE DATA
-    public function update(Request $request, $id)
+public function update(Request $request, $id)
     {
         $request->validate([
             'nama_produk' => 'required',
@@ -40,37 +40,79 @@ class ProdukController extends Controller
     }
 
     // HAPUS DATA
-    public function destroy($id)
+public function destroy($id)
     {
         Produk::findOrFail($id)->delete();
         return redirect()->back()->with('success', 'Produk berhasil dihapus');
     }
 
     //MAKANAN-ADMIN
-    public function makanan()
+public function makanan(Request $request)
     {
-        $produk = Produk::where('kategori', 'makanan')->get();
+        $query = Produk::where('kategori', 'makanan');
+
+        if ($request->search) {
+            $query->where(function ($q) use ($request) {
+                $q->where('nama_produk', 'like', '%' . $request->search . '%')
+                ->orWhere('deskripsi', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        $produk = $query->get();
+
         return view('admin.makan_admin', compact('produk'));
-        
-    }
-    //MINUMAN-ADMIN
-    public function minuman()
-    {
-        $produk = Produk::where('kategori', 'minuman')->get();
-        return view('admin.minum_admin', compact('produk'));
     }
 
-    //MAKANAN-USER
-    public function makanan_user()
-    {
-        $produk = Produk::where('kategori', 'makanan')->get();
-        return view('user.makan_user', compact('produk'));
-        
+
+    //MINUMAN-ADMIN
+public function minuman(Request $request)
+{
+    $query = Produk::where('kategori', 'minuman');
+
+    if ($request->search) {
+        $query->where(function ($q) use ($request) {
+            $q->where('nama_produk', 'like', '%' . $request->search . '%')
+            ->orWhere('deskripsi', 'like', '%' . $request->search . '%');
+        });
     }
-    //MINUMAN-USER
-    public function minuman_user()
+
+    $produk = $query->get();
+
+    return view('admin.minum_admin', compact('produk'));
+}
+
+
+    //MAKANAN-USER
+public function makanan_user(Request $request)
     {
-        $produk = Produk::where('kategori', 'minuman')->get();
+        $query = Produk::where('kategori', 'makanan');
+
+        if ($request->search) {
+            $query->where(function ($q) use ($request) {
+                $q->where('nama_produk', 'like', '%' . $request->search . '%')
+                ->orWhere('deskripsi', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        $produk = $query->get();
+
+        return view('user.makan_user', compact('produk'));
+    }
+
+    //MINUMAN-USER
+public function minuman_user(Request $request)
+    {
+        $query = Produk::where('kategori', 'minuman');
+
+        if ($request->search) {
+            $query->where(function ($q) use ($request) {
+                $q->where('nama_produk', 'like', '%' . $request->search . '%')
+                ->orWhere('deskripsi', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        $produk = $query->get();
+
         return view('user.minum_user', compact('produk'));
     }
 

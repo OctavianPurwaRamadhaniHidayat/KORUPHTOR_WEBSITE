@@ -110,7 +110,7 @@
                     </button>
 
                     <ul class="navbar-nav ml-auto">
-                        <!-- Alerts -->
+                        <!-- untuk guide book dari websitenya -->
                         <li class="nav-item dropdown no-arrow mx-1">
                             <a class="nav-link" href="https://drive.google.com/file/d/1vct0ZZLpQKL232DrdxxcG4L6oVcmjpO2/view?usp=sharing" id="alertsDropdown" role="button">
                                 <i class="fas fa-bell fa-book"></i>
@@ -118,7 +118,7 @@
                             </a>
                         </li>
 
-                        <!-- melhat order User -->
+                        <!-- melhat orderan User (pov admin) -->
                         <li class="nav-item mx-1">
                             <a class="nav-link" href="/admin/orders">
                                 <i class="fas fa-shopping-cart"></i>
@@ -128,7 +128,7 @@
 
                         <div class="topbar-divider d-none d-sm-block"></div>
 
-                        <!-- profile -->
+                        <!-- profile admin (pakai session) -->
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small"></span>

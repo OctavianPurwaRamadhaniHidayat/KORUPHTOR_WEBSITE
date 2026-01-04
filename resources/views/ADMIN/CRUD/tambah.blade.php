@@ -1,11 +1,7 @@
 @extends('admin.crud.master.master_tambah')
 @section('content')
     <div class="container">
-
-        @if(session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
-
+<!-- ini buat form si tambah produknya -->
         <form action="/produk" method="POST" enctype="multipart/form-data">
 
             @csrf

@@ -1,7 +1,7 @@
 @extends('admin.crud.master.master_edit')
 @section('content')
 <div class="container">
-
+<!-- ini form yang buat edit si produknya -->
     <form action="/produk/{{ $produk->id }}" method="POST">
         @csrf
         @method('PUT')

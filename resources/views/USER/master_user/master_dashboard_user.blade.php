@@ -137,7 +137,7 @@
 
                         <div class="topbar-divider d-none d-sm-block"></div>
 
-                        <!-- User -->
+                        <!-- User session -->
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small"></span>

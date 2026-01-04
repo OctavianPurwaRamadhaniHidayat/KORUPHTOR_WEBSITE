@@ -1,7 +1,28 @@
 @extends('user.master_user.master_minumMakan_user')
 @section('content')
     <section class="page-section bg-light" id="portfolio">
-            <style>
+<form method="GET" action="">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <input type="text"
+                name="search"
+                class="form-control"
+                placeholder="Cari apa maumu..."
+                value="{{ request('search') }}">
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary">Cari</button>
+        </div>
+    </div>
+</form>
+
+@if($produk->isEmpty())
+    <div class="alert alert-warning">
+        Menu tidak ditemukan
+    </div>
+@endif   
+<!-- style untuk gambarnya ukurannya biar sama  -->
+    <style>
         .menu_gambar{
             width: 100%;
             height: 220px;
